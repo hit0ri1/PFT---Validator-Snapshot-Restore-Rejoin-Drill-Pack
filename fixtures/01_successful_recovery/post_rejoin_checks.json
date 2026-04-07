@@ -1,0 +1,7 @@
+{
+  "drill_id": "drill-pass-01",
+  "sync_lag_blocks": 1,
+  "peer_count": 8,
+  "consensus_connected": true,
+  "app_healthy": true
+}

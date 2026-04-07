@@ -1,0 +1,8 @@
+{
+  "restored_snapshot_hash": "hash-pass-01",
+  "restored_ledger_height": 125004,
+  "validator_key_id": "key-prod-01",
+  "config_fingerprint": "cfg-a1b2c3",
+  "restored_artifacts": ["application.db", "consensus.db", "state-sync"],
+  "restored_modules": ["application.db", "consensus.db", "state-sync"]
+}

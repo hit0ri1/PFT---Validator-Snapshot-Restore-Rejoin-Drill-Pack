@@ -1,0 +1,7 @@
+{
+  "validator_id": "validator-drill-1",
+  "ledger_height": 125004,
+  "validator_key_id": "key-prod-01",
+  "config_fingerprint": "cfg-a1b2c3",
+  "expected_modules": ["application.db", "consensus.db", "state-sync"]
+}

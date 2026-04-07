@@ -1,0 +1,62 @@
+{
+  "report_version": "1.0",
+  "validator_id": "validator-drill-3",
+  "drill_id": "drill-hold-01",
+  "overall_status": "warn",
+  "overall_reason_codes": [
+    "PEER_COUNT_LOW",
+    "SYNC_LAG_STALE"
+  ],
+  "summary": "Drill completed with a rejoin hold that operators should clear before rejoining.",
+  "checks": [
+    {
+      "check": "snapshot_integrity",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Snapshot integrity passed with matching hash and all required artifacts present.",
+      "details": {
+        "manifest_hash": "hash-hold-01",
+        "restored_hash": "hash-hold-01",
+        "missing_artifacts": []
+      }
+    },
+    {
+      "check": "restore_completeness",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Restore completeness passed with expected ledger height and modules present.",
+      "details": {
+        "expected_ledger_height": 331200,
+        "restored_ledger_height": 331200,
+        "missing_modules": []
+      }
+    },
+    {
+      "check": "key_config_continuity",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Key and config continuity passed with stable validator identity and config fingerprint.",
+      "details": {
+        "expected_validator_key_id": "key-prod-03",
+        "restored_validator_key_id": "key-prod-03",
+        "expected_config_fingerprint": "cfg-g7h8i9",
+        "restored_config_fingerprint": "cfg-g7h8i9"
+      }
+    },
+    {
+      "check": "rejoin_readiness",
+      "status": "warn",
+      "reason_codes": [
+        "SYNC_LAG_STALE",
+        "PEER_COUNT_LOW"
+      ],
+      "summary": "Rejoin readiness is on hold pending sync or peer recovery.",
+      "details": {
+        "sync_lag_blocks": 17,
+        "peer_count": 2,
+        "consensus_connected": true,
+        "app_healthy": true
+      }
+    }
+  ]
+}

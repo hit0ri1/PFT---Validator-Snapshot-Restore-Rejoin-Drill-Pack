@@ -1,0 +1,56 @@
+{
+  "report_version": "1.0",
+  "validator_id": "validator-drill-1",
+  "drill_id": "drill-pass-01",
+  "overall_status": "pass",
+  "overall_reason_codes": [],
+  "summary": "Drill passed end to end from snapshot restore through rejoin readiness.",
+  "checks": [
+    {
+      "check": "snapshot_integrity",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Snapshot integrity passed with matching hash and all required artifacts present.",
+      "details": {
+        "manifest_hash": "hash-pass-01",
+        "restored_hash": "hash-pass-01",
+        "missing_artifacts": []
+      }
+    },
+    {
+      "check": "restore_completeness",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Restore completeness passed with expected ledger height and modules present.",
+      "details": {
+        "expected_ledger_height": 125004,
+        "restored_ledger_height": 125004,
+        "missing_modules": []
+      }
+    },
+    {
+      "check": "key_config_continuity",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Key and config continuity passed with stable validator identity and config fingerprint.",
+      "details": {
+        "expected_validator_key_id": "key-prod-01",
+        "restored_validator_key_id": "key-prod-01",
+        "expected_config_fingerprint": "cfg-a1b2c3",
+        "restored_config_fingerprint": "cfg-a1b2c3"
+      }
+    },
+    {
+      "check": "rejoin_readiness",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Rejoin readiness passed with healthy sync, peers, and consensus connectivity.",
+      "details": {
+        "sync_lag_blocks": 1,
+        "peer_count": 8,
+        "consensus_connected": true,
+        "app_healthy": true
+      }
+    }
+  ]
+}

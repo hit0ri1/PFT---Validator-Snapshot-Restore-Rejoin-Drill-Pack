@@ -1,0 +1,71 @@
+{
+  "report_version": "1.0",
+  "validator_id": "validator-drill-2",
+  "drill_id": "drill-fail-01",
+  "overall_status": "fail",
+  "overall_reason_codes": [
+    "LEDGER_HEIGHT_INCOMPLETE",
+    "RESTORE_MODULE_MISSING",
+    "SNAPSHOT_ARTIFACT_MISSING",
+    "SNAPSHOT_HASH_MISMATCH"
+  ],
+  "summary": "Drill failed due to restore or readiness issues that require operator remediation.",
+  "checks": [
+    {
+      "check": "snapshot_integrity",
+      "status": "fail",
+      "reason_codes": [
+        "SNAPSHOT_HASH_MISMATCH",
+        "SNAPSHOT_ARTIFACT_MISSING"
+      ],
+      "summary": "Snapshot integrity failed due to hash mismatch or missing artifacts.",
+      "details": {
+        "manifest_hash": "hash-fail-expected",
+        "restored_hash": "hash-fail-actual",
+        "missing_artifacts": [
+          "state-sync"
+        ]
+      }
+    },
+    {
+      "check": "restore_completeness",
+      "status": "fail",
+      "reason_codes": [
+        "LEDGER_HEIGHT_INCOMPLETE",
+        "RESTORE_MODULE_MISSING"
+      ],
+      "summary": "Restore completeness failed because the restored node is missing expected state.",
+      "details": {
+        "expected_ledger_height": 225900,
+        "restored_ledger_height": 225100,
+        "missing_modules": [
+          "state-sync"
+        ]
+      }
+    },
+    {
+      "check": "key_config_continuity",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Key and config continuity passed with stable validator identity and config fingerprint.",
+      "details": {
+        "expected_validator_key_id": "key-prod-02",
+        "restored_validator_key_id": "key-prod-02",
+        "expected_config_fingerprint": "cfg-d4e5f6",
+        "restored_config_fingerprint": "cfg-d4e5f6"
+      }
+    },
+    {
+      "check": "rejoin_readiness",
+      "status": "pass",
+      "reason_codes": [],
+      "summary": "Rejoin readiness passed with healthy sync, peers, and consensus connectivity.",
+      "details": {
+        "sync_lag_blocks": 2,
+        "peer_count": 7,
+        "consensus_connected": true,
+        "app_healthy": true
+      }
+    }
+  ]
+}
